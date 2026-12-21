@@ -48,3 +48,40 @@ python two_sum.py
 ```
 
 Time complexity: `O(n)` on average, because each number is processed once and dictionary lookups are average `O(1)`. Space complexity: `O(n)` in the worst case for the dictionary.
+
+## Add Two Numbers
+
+The linked-list solution is in [add_two_numbers.py](add_two_numbers.py). Each list stores a number in reverse digit order: the head contains the ones digit.
+
+### How it works
+
+1. `dummy` is a starter node that makes it easy to build the result list; `curr` tracks its last node.
+2. The loop continues while either input has digits left or a carry remains.
+3. Missing digits are treated as `0`. The two digits and `carry` are added into `total`.
+4. `total % 10` gives the digit to append, and `total // 10` becomes the carry for the next position.
+5. The input pointers advance, and the completed result starts at `dummy.next`.
+
+The file defines `ListNode` and includes helper functions so the example can run on its own.
+
+### Example
+
+Input lists:
+
+```text
+[2, 4, 3] represents 342
+[5, 6, 4] represents 465
+```
+
+Output:
+
+```text
+[7, 0, 8]
+```
+
+The result list is also in reverse digit order, so `[7, 0, 8]` represents `807` (`342 + 465`). Run the example with:
+
+```sh
+python add_two_numbers.py
+```
+
+Time complexity is `O(max(m, n))`, where `m` and `n` are the input list lengths. The result uses `O(max(m, n))` space.
