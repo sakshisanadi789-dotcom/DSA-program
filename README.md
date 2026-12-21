@@ -8,21 +8,18 @@ The solution is in [two_sum.py](two_sum.py). It finds the indices of two numbers
 class Solution:
 	def twoSum(self, nums, target):
 		seen = {}
-
 		for i, num in enumerate(nums):
-			complement = target - num
-
-			if complement in seen:
-				return [seen[complement], i]
-
+			need = target - num
+			if need in seen:
+				return [seen[need], i]
 			seen[num] = i
 ```
 
 ### How it works
 
 1. `seen` stores each number encountered so far and its index.
-2. For each number, `complement` is the value needed to reach `target`.
-3. If that complement is already in `seen`, the method returns the earlier index and the current index.
+2. For each number, `need` is the value needed to reach `target`.
+3. If `need` is already in `seen`, the method returns the earlier index and the current index.
 4. Otherwise, the current number and index are added to `seen` for later lookups.
 
 The lookup happens before storing the current number, so the same array element cannot be used twice. If no pair is found, this implementation returns `None`.
