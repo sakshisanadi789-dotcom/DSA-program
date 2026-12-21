@@ -85,3 +85,38 @@ python add_two_numbers.py
 ```
 
 Time complexity is `O(max(m, n))`, where `m` and `n` are the input list lengths. The result uses `O(max(m, n))` space.
+
+## Palindrome Number
+
+The solution is in [palindrome_number.py](palindrome_number.py). It checks whether an integer reads the same forward and backward by reversing its digits.
+
+### How it works
+
+1. `original` saves the input before `x` is changed.
+2. Negative numbers return `False`, since the minus sign cannot be mirrored as a digit.
+3. Each loop takes the last digit with `x % 10` and appends it to `reverse`.
+4. `x // 10` removes the last digit. When all digits are processed, the method compares `original` with `reverse`.
+
+For `x = 0`, the loop does not run, and the comparison correctly returns `True`.
+
+### Example
+
+Input:
+
+```python
+x = 121
+```
+
+Output:
+
+```text
+True
+```
+
+Run the example with:
+
+```sh
+python palindrome_number.py
+```
+
+Time complexity is `O(d)` and space complexity is `O(1)`, where `d` is the number of digits in `x`.
