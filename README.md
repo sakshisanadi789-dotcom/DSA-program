@@ -120,3 +120,36 @@ python palindrome_number.py
 ```
 
 Time complexity is `O(d)` and space complexity is `O(1)`, where `d` is the number of digits in `x`.
+
+## Longest Substring Without Repeating Characters
+
+The solution is in [longest_substring.py](longest_substring.py). It uses a sliding window and a set to find the length of the longest substring that contains no repeated characters.
+
+### Code explanation
+
+1. `char_set` stores the characters in the current window.
+2. `left` is the left boundary of the window, and `max_length` stores the longest window found.
+3. `right` moves through the string one character at a time.
+4. If `s[right]` is already in `char_set`, the code removes characters from the left until `s[right]` is no longer in the window.
+5. The character at `s[right]` is added to `char_set`, and the current window length is compared with `max_length`.
+6. After the loop, `max_length` is returned.
+
+For example, with `abcabcbb`, the longest substring is `abc`, so the answer is `3`.
+
+### Example output
+
+The file prints results for `abcabcbb`, `bbbbb`, and `pwwkew`:
+
+```text
+abcabcbb: 3
+bbbbb: 1
+pwwkew: 3
+```
+
+Run the example with:
+
+```sh
+python longest_substring.py
+```
+
+Time complexity is `O(n)` for a typical run because each character is added and removed from the window at most once. The set uses `O(k)` space, where `k` is the number of distinct characters in the window (bounded by the character set used).
