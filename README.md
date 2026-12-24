@@ -153,3 +153,37 @@ python longest_substring.py
 ```
 
 Time complexity is `O(n)` for a typical run because each character is added and removed from the window at most once. The set uses `O(k)` space, where `k` is the number of distinct characters in the window (bounded by the character set used).
+
+## Longest Common Prefix
+
+The solution is in [longest_common_prefix.py](longest_common_prefix.py). It finds the longest prefix shared by every string in the input list.
+
+### Code explanation
+
+1. `strs` is checked first. If the list is empty, `""` is returned.
+2. `prefix` initially stores the first string.
+3. Each remaining `word` is compared with `prefix` using `word.startswith(prefix)`.
+4. If the word does not start with the current prefix, one character is removed from the end of `prefix` using `prefix[:-1]`.
+5. This trimming continues until the word starts with `prefix` or `prefix` becomes empty.
+6. If `prefix` becomes empty, there is no common prefix and `""` is returned.
+7. After all words are checked, the remaining `prefix` is returned.
+
+For example, `["flower", "flow", "flight"]` has `fl` as the common prefix.
+
+### Example output
+
+Running [longest_common_prefix.py](longest_common_prefix.py) prints:
+
+```text
+['flower', 'flow', 'flight']: fl
+['dog', 'racecar', 'car']: 
+['interspecies', 'interstellar', 'interstate']: inters
+```
+
+Run the example with:
+
+```sh
+python longest_common_prefix.py
+```
+
+In the worst case, characters may be removed from the first string for several words. Let `n` be the number of strings and `m` be the length of the first string. The worst-case time complexity can be `O(n * m)`, and the additional space complexity is `O(m)` for a sliced prefix in Python (the result/prefix storage).
