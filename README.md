@@ -49,6 +49,41 @@ python two_sum.py
 
 Time complexity: `O(n)` on average, because each number is processed once and dictionary lookups are average `O(1)`. Space complexity: `O(n)` in the worst case for the dictionary.
 
+## ZigZag Conversion
+
+The solution is in [zigzag_conversion.py](zigzag_conversion.py). It rearranges a string by placing characters on a zigzag pattern with the given number of rows, then reads the rows from top to bottom.
+
+### Code explanation
+
+1. If `numRows` is `1`, or if it is greater than or equal to the string length, the zigzag has no vertical change, so the original string is returned.
+2. `rows = [""] * numRows` creates one string accumulator for each row.
+3. `currentRow` tracks the row receiving the next character, and `direction` is `1` while moving downward or `-1` while moving upward.
+4. Each character is appended to `rows[currentRow]`.
+5. At the top row (`currentRow == 0`), the direction is changed to downward. At the bottom row (`currentRow == numRows - 1`), the direction is changed to upward.
+6. `currentRow += direction` moves to the next row.
+7. Finally, `"".join(rows)` concatenates all row strings in row order.
+
+For example, with `s = "PAYPALISHIRING"` and `numRows = 3`, the zigzag rows are `PAHN`, `APLSIIG`, and `YIR`; concatenating them produces `PAHNAPLSIIGYIR`.
+
+### Example output
+
+Running [zigzag_conversion.py](zigzag_conversion.py) prints:
+
+```text
+PAHNAPLSIIGYIR
+PINALSIGYAHRPI
+```
+
+The output is also saved in [zigzag_conversion_output.txt](zigzag_conversion_output.txt).
+
+Run the example with:
+
+```sh
+python zigzag_conversion.py
+```
+
+Time complexity is `O(n)`, where `n` is the length of `s`, because each character is processed once and appended to a row. Space complexity is `O(n)` for the row strings and the returned result.
+
 ## Add Two Numbers
 
 The linked-list solution is in [add_two_numbers.py](add_two_numbers.py). Each list stores a number in reverse digit order: the head contains the ones digit.
